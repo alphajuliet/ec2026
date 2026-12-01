@@ -2,6 +2,10 @@
   (:require [clojure.core.matrix :as m]
             [clojure.string :as str]))
 
+(defn swap
+  [f x y]
+  (f y x))
+
 (defn argmax
   "Return the index of the first instance of the maximum value in a collection."
   [coll]
