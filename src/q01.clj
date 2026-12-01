@@ -36,15 +36,30 @@
          (map (partial upper-gap walls))
          (apply +))))
   
+(defn part3
+  "Solution for part 3"
+  [fname]
+  (let [walls (map #(dec (* % %)) (range 3 10000 2))]
+    (->> fname
+         read-data
+         (map (partial upper-gap walls))
+         (apply +))))
+
+
 (def testf1 "data/q01_p1_test.txt")
 (def inputf1 "data/q01_p1.txt")
 (def testf2 "data/q01_p1_test.txt")
 (def inputf2 "data/q01_p2.txt")
+(def testf3 "data/q01_p1_test.txt")
+(def inputf3 "data/q01_p3.txt")
 
 (comment
   (part1 testf1)
   (part1 inputf1)
 
   (part2 testf2)
-  (part2 inputf2))
+  (part2 inputf2)
+
+  (part3 testf3)
+  (part3 inputf3))
 ;; The End
